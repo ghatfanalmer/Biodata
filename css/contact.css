@@ -1,0 +1,706 @@
+/* Halaman Contact: Panggung Besar 4 Lorong Gelap, Tangga Vertikal Realistis, Tengkorak Bersenter & Kelelawar Kabur */
+.contact-stage {
+  position: relative;
+  z-index: var(--z-base);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-block: max(84px, env(safe-area-inset-top)) max(84px, env(safe-area-inset-bottom));
+  padding-inline-start: max(clamp(20px, 6vw, 96px), env(safe-area-inset-left));
+  padding-inline-end: calc(var(--space-edge) + var(--tap-min) + 12px);
+}
+
+.contact-stage:focus {
+  outline: none;
+}
+
+.contact-shell {
+  width: 100%;
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+/* ---------- Header Halaman ---------- */
+.contact-header {
+  max-width: 42rem;
+  animation: contact-enter 820ms var(--ease-out) both;
+}
+
+.contact-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.74rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.contact-title {
+  margin-top: 12px;
+  font-size: clamp(2.1rem, 1.35rem + 2.8vw, 3.35rem);
+  font-weight: var(--fw-medium);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.contact-title em {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.12em;
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.01em;
+  color: var(--color-accent);
+}
+
+.contact-lead {
+  margin-top: 14px;
+  font-size: clamp(0.95rem, 0.88rem + 0.3vw, 1.05rem);
+  line-height: 1.75;
+  color: var(--color-text-muted);
+}
+
+.contact-meta-bar {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.contact-clock {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+}
+
+/* ---------- Bagian Panggung Besar 4 Lorong ---------- */
+.corridor-section {
+  margin-top: clamp(32px, 4.2vw, 46px);
+  animation: contact-enter 820ms var(--ease-out) 140ms both;
+}
+
+.corridor-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+}
+
+.corridor-block-title {
+  font-size: 0.74rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Panggung Utama: Menara 4 Lorong Bertumpuk ---------- */
+.corridor-tower {
+  --floor-height: 112px;
+  --shaft-width: 84px;
+  --skel-width: 64px;
+  --skel-height: 86px;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--shaft-width) 1fr;
+  width: 100%;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  background: #030304;
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.82),
+    inset 0 0 0 4px rgba(236, 232, 225, 0.014);
+  overflow: hidden;
+  user-select: none;
+}
+
+@media (min-width: 680px) {
+  .corridor-tower {
+    --floor-height: 120px;
+    --shaft-width: 108px;
+    --skel-width: 72px;
+    --skel-height: 96px;
+  }
+}
+
+/* ---------- Poros Tangga Vertikal di Sisi Kiri ---------- */
+.ladder-shaft {
+  position: relative;
+  height: calc(var(--floor-height) * 4);
+  border-right: 1px solid var(--color-border-strong);
+  background: linear-gradient(180deg, #070709 0%, #040405 100%);
+  z-index: 4;
+}
+
+.ladder-floor-markers {
+  position: absolute;
+  left: 7px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.ladder-marker {
+  height: var(--floor-height);
+  display: flex;
+  align-items: center;
+  font-size: 0.65rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.08em;
+  color: rgba(138, 134, 126, 0.34);
+  transition: color 300ms ease;
+}
+
+.ladder-marker.is-active {
+  color: var(--color-accent);
+}
+
+.ladder-svg {
+  position: absolute;
+  left: 54%;
+  top: 0;
+  width: 50px;
+  height: 100%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+@media (min-width: 680px) {
+  .ladder-svg {
+    width: 60px;
+  }
+}
+
+/* ---------- Karakter Tengkorak dengan Senter Kepala ---------- */
+.ladder-skeleton {
+  position: absolute;
+  left: 54%;
+  top: calc((var(--floor-height) - var(--skel-height)) * 0.5);
+  width: var(--skel-width);
+  height: var(--skel-height);
+  transform: translateX(-50%);
+  z-index: 6;
+  pointer-events: none;
+  will-change: top;
+}
+
+.ladder-skeleton__svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Kerucut Cahaya Senter Kepala: Berpangkal Tepat di Lensa Dahi & Menerangi Lorong */
+.headlamp-beam {
+  position: absolute;
+  left: 44.5px;
+  top: calc((var(--floor-height) - var(--skel-height)) * -0.5);
+  width: 820px;
+  height: var(--floor-height);
+  background: linear-gradient(
+    90deg,
+    rgba(248, 246, 241, 0.36) 0%,
+    rgba(248, 246, 241, 0.21) 20%,
+    rgba(236, 232, 225, 0.10) 48%,
+    rgba(236, 232, 225, 0.035) 78%,
+    transparent 100%
+  );
+  clip-path: polygon(0px 23px, 100% 0%, 100% 100%, 0px 28px);
+  transform-origin: 0px 25.5px;
+  opacity: 0;
+  transform: scaleX(0.15) scaleY(0.35);
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 260ms var(--ease-out), transform 340ms var(--ease-out);
+}
+
+@media (min-width: 680px) {
+  .headlamp-beam {
+    left: 50px;
+    clip-path: polygon(0px 24px, 100% 0%, 100% 100%, 0px 29px);
+    transform-origin: 0px 26.5px;
+  }
+}
+
+.ladder-skeleton.is-beaming .headlamp-beam {
+  opacity: 1;
+  transform: scaleX(1) scaleY(1);
+}
+
+/* Sorotan Redup saat Tengkorak Memanjat Tangga */
+.ladder-skeleton[data-state="climbing"] .headlamp-beam {
+  opacity: 0.22;
+  transform: scaleX(0.34) scaleY(0.45);
+}
+
+.headlamp-lens {
+  opacity: 0.35;
+  transition: opacity 220ms ease;
+}
+
+.ladder-skeleton.is-beaming .headlamp-lens {
+  opacity: 1;
+  filter: drop-shadow(0 0 7px rgba(248, 246, 241, 0.98));
+}
+
+/* ---------- Kinematika Realistis: Berdiri vs Menaiki & Menuruni Tangga ---------- */
+.lskel-rig,
+.lskel-head,
+.lskel-arm-l,
+.lskel-arm-r,
+.lskel-leg-l,
+.lskel-leg-r {
+  transition: transform 220ms var(--ease-out);
+}
+
+.ladder-skeleton[data-state="standing"] .lskel-rig {
+  animation: lskel-breathe 2.6s ease-in-out infinite alternate;
+}
+
+/* Condong ke arah tangga & menengok ke atas/bawah sesuai arah panjat */
+.ladder-skeleton[data-state="climbing"][data-climb-dir="up"] .lskel-rig {
+  animation: lskel-climb-body-up 460ms cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.ladder-skeleton[data-state="climbing"][data-climb-dir="down"] .lskel-rig {
+  animation: lskel-climb-body-down 460ms cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.ladder-skeleton[data-state="climbing"][data-climb-dir="up"] .lskel-head {
+  transform-origin: 35px 29px;
+  transform: rotate(-13deg);
+}
+
+.ladder-skeleton[data-state="climbing"][data-climb-dir="down"] .lskel-head {
+  transform-origin: 35px 29px;
+  transform: rotate(15deg);
+}
+
+/* Gerakan Kontralateral: Tangan Kiri & Kaki Kanan Seirama, Berlawanan dengan Tangan Kanan & Kaki Kiri */
+.ladder-skeleton[data-state="climbing"] .lskel-arm-l {
+  transform-origin: 27px 38px;
+  animation: lskel-climb-arm-a 460ms cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.ladder-skeleton[data-state="climbing"] .lskel-arm-r {
+  transform-origin: 43px 38px;
+  animation: lskel-climb-arm-b 460ms cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.ladder-skeleton[data-state="climbing"] .lskel-leg-r {
+  transform-origin: 39px 60px;
+  animation: lskel-climb-leg-a 460ms cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.ladder-skeleton[data-state="climbing"] .lskel-leg-l {
+  transform-origin: 31px 60px;
+  animation: lskel-climb-leg-b 460ms cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+@keyframes lskel-breathe {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-1.8px); }
+}
+
+@keyframes lskel-climb-body-up {
+  0%   { transform: translate(-3.5px, 0px) rotate(-4deg); }
+  25%  { transform: translate(-4.5px, -2.5px) rotate(-5.5deg); }
+  50%  { transform: translate(-3.5px, 0px) rotate(-4deg); }
+  75%  { transform: translate(-4.5px, -2.5px) rotate(-5.5deg); }
+  100% { transform: translate(-3.5px, 0px) rotate(-4deg); }
+}
+
+@keyframes lskel-climb-body-down {
+  0%   { transform: translate(-3px, 0px) rotate(3deg); }
+  25%  { transform: translate(-4px, 2px) rotate(4.5deg); }
+  50%  { transform: translate(-3px, 0px) rotate(3deg); }
+  75%  { transform: translate(-4px, 2px) rotate(4.5deg); }
+  100% { transform: translate(-3px, 0px) rotate(3deg); }
+}
+
+/* Tangan meraih anak tangga tinggi lalu menarik badan */
+@keyframes lskel-climb-arm-a {
+  0%   { transform: rotate(-64deg) translateY(-2px); }
+  50%  { transform: rotate(16deg) translateY(2px); }
+  100% { transform: rotate(-64deg) translateY(-2px); }
+}
+
+@keyframes lskel-climb-arm-b {
+  0%   { transform: rotate(16deg) translateY(2px); }
+  50%  { transform: rotate(-64deg) translateY(-2px); }
+  100% { transform: rotate(16deg) translateY(2px); }
+}
+
+/* Lutut menekuk naik menapak anak tangga lalu mendorong lurus */
+@keyframes lskel-climb-leg-a {
+  0%   { transform: rotate(-38deg) translateY(-4px); }
+  50%  { transform: rotate(18deg) translateY(1px); }
+  100% { transform: rotate(-38deg) translateY(-4px); }
+}
+
+@keyframes lskel-climb-leg-b {
+  0%   { transform: rotate(18deg) translateY(1px); }
+  50%  { transform: rotate(-38deg) translateY(-4px); }
+  100% { transform: rotate(18deg) translateY(1px); }
+}
+
+/* ---------- 4 Lorong Bertumpuk (Gelap Gulita Saat Tidak Disenter) ---------- */
+.corridors-stack {
+  display: flex;
+  flex-direction: column;
+  background: #020203;
+}
+
+.corridor-floor {
+  position: relative;
+  height: var(--floor-height);
+  padding-inline: clamp(16px, 3vw, 28px);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(236, 232, 225, 0.09);
+  background: #020203;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background 340ms var(--ease-out), box-shadow 260ms ease;
+}
+
+.corridor-floor:last-child {
+  border-bottom: 0;
+}
+
+/* Hover pada lorong gelap hanya memberi garis ambang tipis tanpa membocorkan teks/tombol */
+.corridor-floor:not(.is-lit):hover {
+  box-shadow: inset 3px 0 0 rgba(236, 232, 225, 0.24);
+}
+
+.corridor-floor:focus-visible {
+  outline: 1.5px solid var(--color-accent);
+  outline-offset: -3px;
+}
+
+/* Lorong yang Sedang Disorot Senter */
+.corridor-floor.is-lit {
+  background: linear-gradient(
+    90deg,
+    rgba(248, 246, 241, 0.10) 0%,
+    rgba(236, 232, 225, 0.04) 58%,
+    rgba(8, 8, 10, 0.92) 100%
+  );
+}
+
+.corridor-ceiling-trim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(236, 232, 225, 0.06) 0px,
+    rgba(236, 232, 225, 0.06) 10px,
+    transparent 10px,
+    transparent 22px
+  );
+  pointer-events: none;
+}
+
+/* ---------- Kelelawar: Tahap 1 Bergantungan di Atap -> Tahap 2 Terbang ke Kanan Lorong ---------- */
+.corridor-bats {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.bat-unit {
+  --bat-start-x: 32%;
+  position: absolute;
+  top: 3px;
+  left: var(--bat-start-x);
+  width: 26px;
+  height: 15px;
+  transform-origin: 50% 0%;
+}
+
+.bat-unit--1 { --bat-start-x: 26%; }
+.bat-unit--2 { --bat-start-x: 46%; }
+.bat-unit--3 { --bat-start-x: 65%; }
+
+.bat-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Tahap 1: Bergantungan Terbalik di Atap Lorong Gelap */
+.corridor-bats[data-bat-state="hanging"] .bat-unit {
+  left: var(--bat-start-x);
+  opacity: 0.34;
+  transform: scaleY(-1) rotate(0deg);
+  animation: bat-hang-sway 3.6s ease-in-out infinite alternate;
+}
+
+.corridor-bats[data-bat-state="hanging"] .bat-unit--2 {
+  animation-delay: -1.2s;
+}
+
+.corridor-bats[data-bat-state="hanging"] .bat-unit--3 {
+  animation-delay: -2.4s;
+}
+
+.corridor-bats[data-bat-state="hanging"] .bat-wing-l {
+  transform-origin: 16px 10px;
+  transform: rotate(24deg) scaleX(0.7);
+}
+
+.corridor-bats[data-bat-state="hanging"] .bat-wing-r {
+  transform-origin: 20px 10px;
+  transform: rotate(-24deg) scaleX(0.7);
+}
+
+/* Tahap 2: Terbang Kabur ke Arah Kanan Lorong sampai Keluar Panggung */
+.corridor-bats[data-bat-state="fleeing"] .bat-unit {
+  animation: bat-fly-corridor-right 1050ms cubic-bezier(0.25, 0.8, 0.35, 1) forwards;
+}
+
+.corridor-bats[data-bat-state="fleeing"] .bat-unit--1 {
+  animation-delay: 0ms;
+}
+
+.corridor-bats[data-bat-state="fleeing"] .bat-unit--2 {
+  animation-delay: 85ms;
+}
+
+.corridor-bats[data-bat-state="fleeing"] .bat-unit--3 {
+  animation-delay: 165ms;
+}
+
+.corridor-bats[data-bat-state="fleeing"] .bat-wing-l {
+  transform-origin: 16px 10px;
+  animation: bat-flap-l 105ms ease-in-out infinite alternate;
+}
+
+.corridor-bats[data-bat-state="fleeing"] .bat-wing-r {
+  transform-origin: 20px 10px;
+  animation: bat-flap-r 105ms ease-in-out infinite alternate;
+}
+
+/* Kelelawar Sudah Keluar di Ujung Kanan Lorong */
+.corridor-bats[data-bat-state="gone"] .bat-unit {
+  left: 112%;
+  opacity: 0;
+  transform: translateY(18px) scale(0.5);
+}
+
+@keyframes bat-hang-sway {
+  0% { transform: scaleY(-1) rotate(-3deg); }
+  100% { transform: scaleY(-1) rotate(3deg); }
+}
+
+@keyframes bat-flap-l {
+  0% { transform: rotate(-30deg); }
+  100% { transform: rotate(36deg); }
+}
+
+@keyframes bat-flap-r {
+  0% { transform: rotate(30deg); }
+  100% { transform: rotate(-36deg); }
+}
+
+@keyframes bat-fly-corridor-right {
+  0% {
+    left: var(--bat-start-x);
+    opacity: 0.85;
+    transform: translateY(4px) scaleY(1) rotate(4deg) scale(1);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(24px) scaleY(1) rotate(-6deg) scale(1.06);
+  }
+  58% {
+    opacity: 0.95;
+    transform: translateY(16px) scaleY(1) rotate(3deg) scale(0.95);
+  }
+  100% {
+    left: 112%;
+    opacity: 0;
+    transform: translateY(12px) scaleY(1) rotate(-4deg) scale(0.75);
+  }
+}
+
+/* ---------- Konten Teks & Tombol Salin/Buka (Tersembunyi Total Saat Tidak Disenter) ---------- */
+.corridor-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.corridor-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-6px);
+  transition: opacity 240ms ease,
+              transform 300ms var(--ease-out),
+              visibility 0s linear 240ms;
+}
+
+.corridor-floor-tag {
+  font-size: 0.7rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.corridor-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 1rem + 0.65vw, 1.56rem);
+  font-weight: var(--fw-bold);
+  color: var(--color-accent);
+  text-shadow: 0 0 22px rgba(248, 246, 241, 0.28);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.corridor-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(8px);
+  transition: opacity 240ms ease,
+              transform 300ms var(--ease-out),
+              visibility 0s linear 240ms;
+}
+
+/* Hanya Muncul Saat Lorong Sedang Disenterin */
+.corridor-floor.is-lit .corridor-info {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  transition: opacity 320ms var(--ease-out) 40ms,
+              transform 320ms var(--ease-out) 40ms,
+              visibility 0s;
+}
+
+.corridor-floor.is-lit .corridor-actions {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
+  transition: opacity 340ms var(--ease-out) 80ms,
+              transform 340ms var(--ease-out) 80ms,
+              visibility 0s;
+}
+
+.corridor-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 13px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: var(--fw-semibold);
+  transition: background var(--dur-fast) ease,
+              color var(--dur-fast) ease,
+              border-color var(--dur-fast) ease,
+              transform var(--dur-fast) var(--ease-out);
+}
+
+.corridor-btn--copy {
+  background: rgba(14, 14, 16, 0.88);
+  color: var(--color-text);
+}
+
+.corridor-btn--copy:hover,
+.corridor-btn--copy:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.corridor-btn--copy.is-copied {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #070708;
+}
+
+.corridor-btn--open {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #070708;
+}
+
+.corridor-btn--open:hover,
+.corridor-btn--open:focus-visible {
+  transform: translateY(-1.5px);
+  opacity: 0.92;
+}
+
+@media (max-width: 520px) {
+  .corridor-btn--copy {
+    padding-inline: 10px;
+  }
+  .corridor-btn--open span {
+    display: none;
+  }
+  .corridor-btn--open {
+    width: 34px;
+    padding: 0;
+  }
+}
+
+@keyframes contact-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-header,
+  .corridor-section,
+  .lskel-rig,
+  .lskel-arm-l,
+  .lskel-arm-r,
+  .lskel-leg-l,
+  .lskel-leg-r,
+  .bat-unit,
+  .bat-wing-l,
+  .bat-wing-r {
+    animation: none !important;
+  }
+}
