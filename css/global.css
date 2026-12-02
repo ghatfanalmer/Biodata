@@ -1,0 +1,299 @@
+/* Reset, atmosfer kabut monokrom, sorotan kursor optik, hujan tersorot, dan navigasi */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--color-bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: var(--fw-regular);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+body.is-modal-open {
+  overflow: hidden;
+}
+
+::selection {
+  background: rgba(236, 232, 225, 0.22);
+  color: var(--color-accent);
+}
+
+h1, h2, h3, p, ul, dl, dt, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+input, textarea { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 1.5px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: var(--z-skip);
+  padding: 10px 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+}
+.skip-link:focus { top: max(16px, env(safe-area-inset-top)); }
+
+/* ---------- Latar Monokrom: Vignette Halus, Tekstur Kertas & Kanvas Kabut ---------- */
+.bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-bg);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-stage__vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 54% at 32% 48%, rgba(236, 232, 225, 0.032), transparent 72%),
+    radial-gradient(circle at 50% 50%, transparent 48%, rgba(0, 0, 0, 0.65) 100%);
+}
+
+.bg-stage__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.bg-stage__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- Sorotan Kursor Optik & Lapisan Hujan Tersorot ---------- */
+.cursor-spotlight {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--spotlight-size);
+  height: var(--spotlight-size);
+  margin-top: calc(var(--spotlight-size) * -0.5);
+  margin-left: calc(var(--spotlight-size) * -0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: var(--z-spotlight);
+  mix-blend-mode: difference;
+  background: radial-gradient(
+    circle,
+    #ECE8E1 0%,
+    #ECE8E1 56%,
+    rgba(236, 232, 225, 0.84) 68%,
+    rgba(236, 232, 225, 0.24) 84%,
+    rgba(236, 232, 225, 0) 100%
+  );
+  opacity: 0;
+  transform: translate3d(-999px, -999px, 0) scale(0.22);
+  will-change: transform, opacity;
+}
+
+.spotlight-rain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: var(--z-rain);
+  display: block;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-spotlight,
+  .spotlight-rain { display: none; }
+}
+
+/* ---------- Logo Web: Emblem Garis Putih Tulang Tanpa Kotak ---------- */
+.brand-logo {
+  position: fixed;
+  top: max(24px, env(safe-area-inset-top));
+  left: max(clamp(24px, 6vw, 120px), env(safe-area-inset-left));
+  z-index: var(--z-brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 56px;
+  opacity: 1;
+  transition: transform var(--dur-medium) var(--ease-out),
+              opacity var(--dur-medium) var(--ease-out);
+  animation: emblem-fade 800ms var(--ease-out) both;
+}
+
+.brand-logo.is-scrolled {
+  opacity: 0.28;
+  transform: scale(0.92);
+}
+
+.brand-logo.is-scrolled:hover,
+.brand-logo.is-scrolled:focus-visible {
+  opacity: 1;
+  transform: scale(1) translateY(-2px);
+}
+
+.brand-logo__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.brand-logo:hover,
+.brand-logo:focus-visible {
+  transform: translateY(-2px);
+}
+
+@keyframes emblem-fade {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Navigasi titik tiga ---------- */
+.site-nav {
+  position: fixed;
+  right: max(var(--space-edge), env(safe-area-inset-right));
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: var(--z-nav);
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: var(--space-nav-gap);
+}
+
+.nav-toggle {
+  width: var(--tap-min);
+  height: var(--tap-min);
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.nav-toggle__dot {
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+  transition: background var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+
+.nav-toggle:hover,
+.nav-toggle[aria-expanded="true"] {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+.nav-toggle:hover .nav-toggle__dot,
+.nav-toggle[aria-expanded="true"] .nav-toggle__dot {
+  background: var(--color-accent);
+}
+
+.nav-menu {
+  padding: 6px;
+  background: var(--color-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(8px);
+  transition: opacity var(--dur-fast) ease,
+              transform var(--dur-medium) var(--ease-out),
+              visibility 0s linear var(--dur-medium);
+}
+
+.site-nav.is-open .nav-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  transition: opacity var(--dur-fast) ease,
+              transform var(--dur-medium) var(--ease-out),
+              visibility 0s;
+}
+
+.nav-link {
+  position: relative;
+  display: block;
+  min-height: var(--tap-min);
+  padding: 12px 14px;
+  font-size: var(--fs-menu);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-muted);
+  transition: color var(--dur-fast) ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link[aria-current="page"] {
+  color: var(--color-accent);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 9px;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.site-nav.is-open .nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+  transition: transform 480ms var(--ease-out) 100ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .brand-logo { animation: none; }
+  .nav-menu,
+  .site-nav.is-open .nav-menu { transform: none; }
+  .site-nav.is-open .nav-link[aria-current="page"]::after { transition: none; }
+}
