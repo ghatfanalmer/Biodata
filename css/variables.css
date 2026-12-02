@@ -1,0 +1,58 @@
+/* Design tokens: palet monokrom Obsidian & Bone White */
+:root {
+  --color-bg: #070708;
+  --color-surface: rgba(14, 14, 16, 0.92);
+  --color-border: rgba(236, 232, 225, 0.11);
+  --color-border-strong: rgba(236, 232, 225, 0.24);
+
+  --color-text: #ECE8E1;         /* Bone White */
+  --color-text-muted: #8A867E;   /* Charcoal Ash */
+  --color-accent: #F8F6F1;       /* Pure Bone */
+
+  /* Tipografi */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-ar: 'Noto Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-zh: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Plus Jakarta Sans', sans-serif;
+  --font-ja: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Plus Jakarta Sans', sans-serif;
+  --font-ko: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Plus Jakarta Sans', sans-serif;
+
+  --fs-headline: clamp(1.85rem, 1rem + 3vw, 3.55rem);
+  --fs-sub: clamp(1rem, 0.86rem + 0.7vw, 1.42rem);
+  --fs-menu: 0.9375rem;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --lh-tight: 1.2;
+
+  /* Ukuran dan layout */
+  --space-edge: 20px;
+  --tap-min: 44px;
+  --space-nav-gap: 8px;
+  --radius-md: 10px;
+  --spotlight-size: clamp(156px, 14vw, 204px);
+
+  /* Z-index */
+  --z-bg: 0;
+  --z-base: 2;
+  --z-brand: 90;
+  --z-spotlight: 95;
+  --z-rain: 96;
+  --z-nav: 100;
+  --z-skip: 200;
+  --z-modal: 300;
+
+  /* Animasi */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 240ms;
+  --dur-medium: 320ms;
+  --rotator-dwell: 2600ms;
+  --rotator-duration: 600ms;
+  --rotator-width-duration: 500ms;
+}
+
+@media (min-width: 768px) {
+  :root { --space-edge: 32px; }
+}
