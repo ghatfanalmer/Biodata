@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About — Ghatfan Almer | Portofolio</title>
+  <meta name="description" content="Tentang Ghatfan Almer — mahasiswa dengan ketertarikan pada Web Development, Data Analytics, dan Business Development.">
+  <meta name="theme-color" content="#070708">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/about.css">
+
+  <script src="js/canvas-bg.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/cursor-spotlight.js" defer></script>
+  <script src="js/about-interactive.js" defer></script>
+</head>
+<body>
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-stage__vignette"></div>
+    <canvas class="bg-stage__canvas" data-stage-canvas data-ecg="false"></canvas>
+    <div class="bg-stage__grain"></div>
+  </div>
+
+  <div class="cursor-spotlight" data-cursor-spotlight aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <nav class="site-nav" data-nav aria-label="Navigasi utama">
+    <button class="nav-toggle" type="button" data-nav-toggle
+            aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu navigasi">
+      <span class="nav-toggle__dot" aria-hidden="true"></span>
+      <span class="nav-toggle__dot" aria-hidden="true"></span>
+      <span class="nav-toggle__dot" aria-hidden="true"></span>
+    </button>
+    <ul class="nav-menu" id="nav-menu" data-nav-menu>
+      <li><a class="nav-link" href="index.html">Home</a></li>
+      <li><a class="nav-link" href="about.html" aria-current="page">About</a></li>
+      <li><a class="nav-link" href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="about-stage" id="main" tabindex="-1">
+    <section class="about-content" aria-labelledby="about-heading">
+      <h1 class="about-header" id="about-heading">
+        <span class="sr-only">GHATFAN ALMER</span>
+        <svg class="about-header__svg" viewBox="0 0 820 124" role="img" aria-hidden="true">
+          <defs>
+            <filter id="woodcut-edge" x="-4%" y="-8%" width="108%" height="116%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="11" result="edgeNoise"/>
+              <feDisplacementMap in="SourceGraphic" in2="edgeNoise" scale="2.1" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+
+            <pattern id="fingerprint-woodcut" patternUnits="userSpaceOnUse" width="210" height="140">
+              <rect width="210" height="140" fill="#ffffff"/>
+              <g fill="none" stroke="#000000" stroke-linecap="round">
+                <path d="M-18,18 C18,6 54,18 76,52 C92,78 88,116 64,146" stroke-width="1.55"/>
+                <path d="M-22,26 C14,14 48,25 69,57 C84,81 80,117 57,146" stroke-width="1.35"/>
+                <path d="M-24,35 C10,23 42,33 61,62 C75,84 72,118 50,146" stroke-width="1.65"/>
+                <path d="M-24,44 C6,33 36,42 54,68 C67,88 64,119 43,146" stroke-width="1.3"/>
+                <path d="M-22,53 C3,43 30,51 46,74 C58,92 55,120 35,146" stroke-width="1.5"/>
+                <path d="M-20,62 C0,54 24,61 38,80 C49,96 46,121 28,146" stroke-width="1.25"/>
+                <path d="M-18,72 C-2,65 18,71 30,87 C40,101 37,122 20,146" stroke-width="1.5"/>
+                <path d="M-15,82 C-3,77 12,82 22,95 C30,106 28,124 13,146" stroke-width="1.3"/>
+                <path d="M-12,93 C-3,89 7,93 14,103 C20,112 18,126 6,146" stroke-width="1.4"/>
+              </g>
+              <g fill="none" stroke="#000000" stroke-linecap="round">
+                <path d="M52,-10 C78,22 118,28 152,4" stroke-width="1.45"/>
+                <path d="M58,-4 C82,26 116,32 148,10" stroke-width="1.35"/>
+                <path d="M64,3 C86,31 115,36 144,17" stroke-width="1.6"/>
+                <path d="M70,10 C90,35 114,40 140,24" stroke-width="1.3"/>
+                <path d="M76,18 C94,40 113,44 136,31" stroke-width="1.5"/>
+                <path d="M83,26 C98,44 112,48 131,38" stroke-width="1.25"/>
+
+                <path d="M66,136 C86,96 124,84 156,112 C172,126 176,138 174,148" stroke-width="1.5"/>
+                <path d="M74,140 C92,104 123,93 150,117 C163,129 167,139 165,148" stroke-width="1.35"/>
+                <path d="M82,144 C98,112 122,102 144,122 C154,132 158,140 156,148" stroke-width="1.6"/>
+                <path d="M90,146 C104,120 122,111 138,128 C146,135 148,142 147,148" stroke-width="1.3"/>
+              </g>
+              <g fill="none" stroke="#000000" stroke-linecap="round">
+                <path d="M138,-6 C132,34 152,70 192,84 C204,88 216,89 226,88" stroke-width="1.5"/>
+                <path d="M146,-6 C141,30 159,63 196,76 C207,80 217,81 226,80" stroke-width="1.35"/>
+                <path d="M154,-6 C150,26 166,56 200,68 C210,72 219,73 226,72" stroke-width="1.6"/>
+                <path d="M162,-6 C159,22 173,49 204,60 C213,63 220,64 226,64" stroke-width="1.3"/>
+                <path d="M170,-6 C168,18 180,42 208,52 C215,55 221,56 226,56" stroke-width="1.45"/>
+                <path d="M178,-6 C177,14 187,35 212,44 C218,46 222,47 226,47" stroke-width="1.25"/>
+                <path d="M186,-6 C186,10 194,28 216,36" stroke-width="1.4"/>
+              </g>
+              <g stroke="#000000" stroke-opacity="0.85" fill="none">
+                <line x1="14" y1="112" x2="56" y2="24" stroke-width="0.95"/>
+                <line x1="88" y1="12" x2="128" y2="96" stroke-width="0.85"/>
+                <line x1="142" y1="126" x2="196" y2="42" stroke-width="0.95"/>
+                <line x1="42" y1="68" x2="112" y2="54" stroke-width="0.75"/>
+                <line x1="164" y1="18" x2="206" y2="114" stroke-width="0.8"/>
+              </g>
+              <g fill="#000000" fill-opacity="0.78">
+                <circle cx="29" cy="41" r="1.1"/>
+                <circle cx="71" cy="79" r="0.9"/>
+                <circle cx="118" cy="48" r="1.2"/>
+                <circle cx="159" cy="91" r="1.0"/>
+                <circle cx="193" cy="27" r="1.1"/>
+                <circle cx="48" cy="121" r="0.95"/>
+                <circle cx="131" cy="118" r="1.05"/>
+              </g>
+            </pattern>
+
+            <mask id="woodcut-mask">
+              <rect x="0" y="0" width="820" height="124" fill="url(#fingerprint-woodcut)"/>
+            </mask>
+          </defs>
+
+          <g filter="url(#woodcut-edge)" mask="url(#woodcut-mask)">
+            <text class="about-header__text" x="410" y="96" text-anchor="middle">GHATFAN ALMER</text>
+          </g>
+        </svg>
+      </h1>
+
+      <div class="about-divider" aria-hidden="true"></div>
+
+      <p class="about-bio">
+        Saya adalah seorang mahasiswa yang memiliki ketertarikan besar pada bidang Web Development, Data Analytics, dan Business Development. Saat ini saya tinggal di Jakarta, Indonesia. Saya sangat menyukai perkembangan teknologi dan selalu tertarik untuk mempelajari hal-hal baru setiap harinya. Bagi saya, belajar adalah proses yang tidak ada habisnya karena selalu ada hal baru yang bisa dieksplorasi. Saya memiliki impian yang besar, dan saya percaya bahwa untuk mencapainya dibutuhkan ambisi, kerja keras, serta kemauan untuk terus berkembang menjadi pribadi yang lebih baik.
+      </p>
+
+      <section class="skills-section" aria-labelledby="skills-heading">
+        <span class="section-kicker">Keahlian &amp; Tools yang saya gunakan</span>
+        <h2 class="section-heading" id="skills-heading">Skills &amp; Tools</h2>
+
+        <div class="skills-board" data-skills-board>
+          <!-- Papan Saklar 4 Kategori -->
+          <div class="skills-switchboard" role="tablist" aria-label="Kategori keahlian dan tools">
+            <button class="skills-switch is-active" type="button" role="tab" aria-selected="true" disabled data-skill-tab="reverse" data-tab-index="0">
+              <span class="skills-switch__num">01</span>
+              <span class="skills-switch__label">Reverse Engineer</span>
+            </button>
+            <button class="skills-switch" type="button" role="tab" aria-selected="false" data-skill-tab="web" data-tab-index="1">
+              <span class="skills-switch__num">02</span>
+              <span class="skills-switch__label">Web Development</span>
+            </button>
+            <button class="skills-switch" type="button" role="tab" aria-selected="false" data-skill-tab="data" data-tab-index="2">
+              <span class="skills-switch__num">03</span>
+              <span class="skills-switch__label">Data Analyst</span>
+            </button>
+            <button class="skills-switch" type="button" role="tab" aria-selected="false" data-skill-tab="design" data-tab-index="3">
+              <span class="skills-switch__num">04</span>
+              <span class="skills-switch__label">Design</span>
+            </button>
+            <span class="skills-switch-rail" data-switch-rail aria-hidden="true"></span>
+          </div>
+
+          <!-- Panggung Split: Daftar Dekoder Tools (Kiri) + Skema Vektor Interaktif (Kanan) -->
+          <div class="skills-workspace" role="tabpanel">
+            <div class="skills-matrix" data-skills-list role="listbox" aria-label="Daftar tools dalam kategori">
+              <!-- Diisi dinamis oleh about-interactive.js dengan efek Hex-Scramble -->
+            </div>
+
+            <div class="skills-schematic" data-skills-schematic>
+              <div class="skills-schematic__canvas" data-schematic-stage aria-hidden="true"></div>
+              <div class="skills-schematic__readout">
+                <div class="skills-schematic__meta">
+                  <span class="skills-schematic__code" data-tool-code>01 / 06</span>
+                  <span class="skills-schematic__cat" data-tool-cat>Reverse Engineer</span>
+                </div>
+                <h3 class="skills-schematic__title" data-tool-title>APKTool &amp; JADX</h3>
+                <p class="skills-schematic__desc" data-tool-desc>
+                  Membongkar struktur paket aplikasi Android, membaca bytecode DEX ke Java, dan menelusuri alur logika internal.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cert-section" aria-labelledby="cert-heading">
+        <span class="section-kicker">Arsip Pencapaian</span>
+        <h2 class="section-heading" id="cert-heading">Certificate Saya</h2>
+
+        <div class="graveyard-frame" data-graveyard-stage>
+          <svg class="graveyard-sky" viewBox="0 0 420 90" aria-hidden="true">
+            <path d="M52,18 A16,16 0 1,0 68,36 A12,12 0 1,1 52,18 Z" fill="#ECE8E1" fill-opacity="0.32"/>
+            <circle cx="145" cy="24" r="1.2" fill="#ECE8E1" fill-opacity="0.4"/>
+            <circle cx="242" cy="14" r="1.5" fill="#ECE8E1" fill-opacity="0.35"/>
+            <circle cx="316" cy="34" r="1.1" fill="#ECE8E1" fill-opacity="0.4"/>
+            <circle cx="368" cy="18" r="1.4" fill="#ECE8E1" fill-opacity="0.3"/>
+          </svg>
+
+          <div class="graves-row">
+            <button class="grave-slot" type="button" data-grave-key="ibm" data-index="0" data-x-percent="19"
+                    aria-label="Gali kategori IBM SkillsBuild University Education (4 sertifikat)">
+              <svg class="grave-stone" viewBox="0 0 90 116" aria-hidden="true">
+                <path d="M16,112 L16,44 C16,18 74,18 74,44 L74,112 Z" fill="#18181D" stroke="#ECE8E1" stroke-width="1.8"/>
+                <path d="M23,106 L23,46 C23,27 67,27 67,46 L67,106" fill="none" stroke="#ECE8E1" stroke-opacity="0.25" stroke-width="1"/>
+                <rect x="43.5" y="34" width="3" height="14" fill="#ECE8E1"/>
+                <rect x="39" y="38.5" width="12" height="3" fill="#ECE8E1"/>
+                <text x="45" y="66" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="16" font-weight="700" fill="#ECE8E1">04</text>
+                <text x="45" y="81" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" letter-spacing="1.5" fill="#8A867E">IBM</text>
+              </svg>
+              <span class="grave-mound" aria-hidden="true"></span>
+              <span class="grave-caption">
+                <span class="grave-caption__title">IBM SkillsBuild</span>
+                <span class="grave-caption__sub">University Education</span>
+              </span>
+            </button>
+
+            <button class="grave-slot" type="button" data-grave-key="pustekinfo" data-index="1" data-x-percent="50"
+                    aria-label="Gali kategori INTERN PUSTEKINFO Sekretariat Jenderal DPR RI (1 sertifikat)">
+              <svg class="grave-stone" viewBox="0 0 90 116" aria-hidden="true">
+                <path d="M14,112 L14,46 L45,16 L76,46 L76,112 Z" fill="#18181D" stroke="#ECE8E1" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M21,106 L21,49 L45,25 L69,49 L69,106" fill="none" stroke="#ECE8E1" stroke-opacity="0.25" stroke-width="1"/>
+                <polygon points="45,35 47,41 53,41 48,45 50,51 45,47 40,51 42,45 37,41 43,41" fill="#ECE8E1"/>
+                <text x="45" y="69" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="16" font-weight="700" fill="#ECE8E1">01</text>
+                <text x="45" y="83" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" letter-spacing="1.5" fill="#8A867E">DPR RI</text>
+              </svg>
+              <span class="grave-mound" aria-hidden="true"></span>
+              <span class="grave-caption">
+                <span class="grave-caption__title">PUSTEKINFO</span>
+                <span class="grave-caption__sub">Setjen DPR RI</span>
+              </span>
+            </button>
+
+            <button class="grave-slot" type="button" data-grave-key="unpam" data-index="2" data-x-percent="81"
+                    aria-label="Gali kategori Workshop Universitas Pamulang (2 sertifikat)">
+              <svg class="grave-stone" viewBox="0 0 90 116" aria-hidden="true">
+                <path d="M18,112 L18,52 L13,46 L24,34 C31,26 59,26 66,34 L77,46 L72,52 L72,112 Z" fill="#18181D" stroke="#ECE8E1" stroke-width="1.8" stroke-linejoin="round"/>
+                <rect x="25" y="42" width="40" height="62" rx="4" fill="none" stroke="#ECE8E1" stroke-opacity="0.25" stroke-width="1"/>
+                <circle cx="45" cy="36" r="2.5" fill="#ECE8E1"/>
+                <text x="45" y="66" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="16" font-weight="700" fill="#ECE8E1">02</text>
+                <text x="45" y="81" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" letter-spacing="1.5" fill="#8A867E">UNPAM</text>
+              </svg>
+              <span class="grave-mound" aria-hidden="true"></span>
+              <span class="grave-caption">
+                <span class="grave-caption__title">Workshop</span>
+                <span class="grave-caption__sub">Universitas Pamulang</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="graveyard-fog" aria-hidden="true">
+            <span class="graveyard-fog__layer graveyard-fog__layer--1"></span>
+            <span class="graveyard-fog__layer graveyard-fog__layer--2"></span>
+          </div>
+
+          <div class="dig-particles" data-dig-particles aria-hidden="true">
+            <span class="dig-clod dig-clod--1"></span>
+            <span class="dig-clod dig-clod--2"></span>
+            <span class="dig-clod dig-clod--3"></span>
+            <span class="dig-clod dig-clod--4"></span>
+          </div>
+
+          <div class="grave-hand-wrap" data-hand-wrap>
+            <button class="book-trigger" type="button" data-book-trigger aria-label="Buka buku daftar sertifikat">
+              <span class="book-trigger__badge" data-book-badge>Buka Buku</span>
+              <svg class="book-trigger__svg" viewBox="0 0 84 104" aria-hidden="true">
+                <g transform="translate(14, 4)">
+                  <rect x="4" y="4" width="48" height="58" rx="4" fill="#ECE8E1" stroke="#070708" stroke-width="2"/>
+                  <rect x="4" y="4" width="9" height="58" rx="2" fill="#070708"/>
+                  <rect x="18" y="13" width="27" height="40" rx="2" fill="none" stroke="#070708" stroke-width="1.4"/>
+                  <line x1="23" y1="23" x2="40" y2="23" stroke="#070708" stroke-width="1.8" stroke-linecap="round"/>
+                  <line x1="23" y1="30" x2="38" y2="30" stroke="#070708" stroke-width="1.4" stroke-linecap="round"/>
+                  <circle cx="31.5" cy="42" r="4.5" fill="#070708"/>
+                </g>
+                <path d="M35,104 L37,72 L47,72 L49,104 Z" fill="#ECE8E1"/>
+                <path d="M27,68 C25,58 31,54 34,62 L35,74 L49,74 L50,62 C53,54 59,58 57,68 L53,78 L31,78 Z" fill="#ECE8E1" stroke="#070708" stroke-width="1.5"/>
+                <rect x="26" y="56" width="5" height="11" rx="2.5" fill="#ECE8E1" stroke="#070708" stroke-width="1.3"/>
+                <rect x="33" y="54" width="5" height="12" rx="2.5" fill="#ECE8E1" stroke="#070708" stroke-width="1.3"/>
+                <rect x="46" y="54" width="5" height="12" rx="2.5" fill="#ECE8E1" stroke="#070708" stroke-width="1.3"/>
+                <rect x="53" y="56" width="5" height="11" rx="2.5" fill="#ECE8E1" stroke="#070708" stroke-width="1.3"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="grave-skeleton" data-skeleton data-state="idle" data-facing="right" aria-hidden="true">
+            <div class="grave-skeleton__flip">
+              <svg class="grave-skeleton__svg" viewBox="0 0 68 96">
+                <g class="skel-rig">
+                  <g class="skel-leg-l">
+                    <path d="M30,58 L26,76 L24,91 L30,91" fill="none" stroke="#ECE8E1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                  <g class="skel-leg-r">
+                    <path d="M38,58 L42,76 L44,91 L50,91" fill="none" stroke="#ECE8E1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                  <g class="skel-arm-l">
+                    <path d="M25,35 L18,48 L22,58" fill="none" stroke="#8A867E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                  <line x1="34" y1="28" x2="34" y2="56" stroke="#ECE8E1" stroke-width="3.4" stroke-linecap="round"/>
+                  <path d="M24,35 Q34,38 44,35 M23,41 Q34,44 45,41 M25,47 Q34,50 43,47" fill="none" stroke="#ECE8E1" stroke-width="2.6" stroke-linecap="round"/>
+                  <ellipse cx="34" cy="57" rx="9" ry="4" fill="#ECE8E1"/>
+                  <g class="skel-head">
+                    <circle cx="35" cy="16" r="11.5" fill="#ECE8E1"/>
+                    <rect x="30" y="24" width="10" height="5.5" rx="2" fill="#ECE8E1"/>
+                    <circle cx="32" cy="16" r="2.8" fill="#070708"/>
+                    <circle cx="40" cy="16" r="2.8" fill="#070708"/>
+                    <polygon points="36,19 34.5,22.5 37.5,22.5" fill="#070708"/>
+                  </g>
+                  <g class="skel-shovel">
+                    <line x1="34" y1="36" x2="58" y2="78" stroke="#ECE8E1" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M53,75 L63,71 L66,84 C64,88 58,89 55,85 Z" fill="#ECE8E1"/>
+                  </g>
+                  <g class="skel-arm-r">
+                    <path d="M43,35 L50,47 L46,57" fill="none" stroke="#ECE8E1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="graveyard-ground" aria-hidden="true"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="cert-modal" data-cert-modal role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cert-modal-title">
+    <div class="cert-modal__dialog">
+      <button class="cert-modal__close" type="button" data-cert-close aria-label="Tutup pratinjau sertifikat">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <div class="cert-modal__header">
+        <span class="cert-modal__category" data-cert-category>Kategori Sertifikat</span>
+        <h3 class="cert-modal__title" id="cert-modal-title" data-cert-title>Judul Sertifikat</h3>
+      </div>
+
+      <div class="cert-viewer">
+        <button class="cert-nav-btn" type="button" data-cert-prev aria-label="Sertifikat sebelumnya">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+
+        <div class="cert-viewer__stage">
+          <img class="cert-viewer__img" data-cert-img src="" alt="">
+        </div>
+
+        <button class="cert-nav-btn" type="button" data-cert-next aria-label="Sertifikat berikutnya">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="cert-modal__footer">
+        <div class="cert-modal__meta">
+          <span data-cert-counter>01 / 04</span>
+          <div class="cert-dots" data-cert-dots aria-hidden="true"></div>
+        </div>
+
+        <a class="cert-download-btn" data-cert-download href="#" download>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Unduh Sertifikat</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
