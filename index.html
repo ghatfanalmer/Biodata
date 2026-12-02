@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ghatfan Almer | Portofolio</title>
+  <meta name="description" content="Portofolio pribadi Ghatfan Almer.">
+  <meta name="theme-color" content="#070708">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Noto+Sans+Arabic:wght@600&family=Noto+Sans+SC:wght@600&family=Noto+Sans+JP:wght@600&family=Noto+Sans+KR:wght@600&display=swap">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/home.css">
+
+  <script src="js/canvas-bg.js" defer></script>
+  <script src="js/text-rotator.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/cursor-spotlight.js" defer></script>
+</head>
+<body>
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-stage__vignette"></div>
+    <canvas class="bg-stage__canvas" data-stage-canvas></canvas>
+    <div class="bg-stage__grain"></div>
+  </div>
+
+  <div class="cursor-spotlight" data-cursor-spotlight aria-hidden="true"></div>
+  <canvas class="spotlight-rain" data-spotlight-rain aria-hidden="true"></canvas>
+
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <a class="brand-logo" href="index.html" aria-label="Ghatfan Almer — Beranda">
+    <svg class="brand-logo__img" viewBox="0 0 120 152" width="44" height="56" fill="none" aria-hidden="true">
+      <path d="M60 6C54.5 13 52 20.5 54.5 28C57 23.5 58.8 18.5 60 13.5C61.2 18.5 63 23.5 65.5 28C68 20.5 65.5 13 60 6Z"
+            stroke="#ECE8E1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="60" cy="30" r="3.2" fill="#ECE8E1"/>
+      <path d="M33 35.5C33 33.2 44.5 31.8 60 31.8C75.5 31.8 87 33.2 87 35.5L83.2 66H36.8L33 35.5Z"
+            stroke="#ECE8E1" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="M34 39.5C43 38 77 38 86 39.5" stroke="#ECE8E1" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.72"/>
+      <path d="M35.5 44.5C45 49 53 50 60 50C67 50 75 49 84.5 44.5"
+            stroke="#ECE8E1" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.85"/>
+      <path d="M36 50C45 54.5 53 55.5 60 55.5C67 55.5 75 54.5 84 50"
+            stroke="#ECE8E1" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.85"/>
+      <circle cx="35.5" cy="47.2" r="1.8" fill="#ECE8E1"/>
+      <circle cx="84.5" cy="47.2" r="1.8" fill="#ECE8E1"/>
+      <polygon points="60,40.5 63.8,47 60,53.5 56.2,47" fill="#ECE8E1"/>
+      <path d="M31 66C40.5 63.2 79.5 63.2 89 66C83.5 70.2 72.5 72 60 72C47.5 72 36.5 70.2 31 66Z"
+            fill="#ECE8E1"/>
+      <path d="M37.5 69.5C35 75 34.5 82 36 89C34 92.5 34 97.5 37 101.5C39.6 105 42.8 106.5 44.8 109.5L46.8 124.5C47.5 130 52.5 133.5 60 133.5C67.5 133.5 72.5 130 73.2 124.5L75.2 109.5C77.2 106.5 80.4 105 83 101.5C86 97.5 86 92.5 84 89C85.5 82 85 75 82.5 69.5"
+            stroke="#ECE8E1" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M41.5 82.5C45.2 79.8 51.5 80.2 54.2 83.5C55.4 86.2 54.6 91.2 51.4 93.2C47.8 95.3 42.4 94 40.6 90.2C39.4 87.5 40 84 41.5 82.5Z"
+            fill="#ECE8E1"/>
+      <path d="M78.5 82.5C74.8 79.8 68.5 80.2 65.8 83.5C64.6 86.2 65.4 91.2 68.6 93.2C72.2 95.3 77.6 94 79.4 90.2C80.6 87.5 80 84 78.5 82.5Z"
+            fill="#ECE8E1"/>
+      <path d="M60 94.5L56.5 103C57.7 103.8 59 103.5 60 102.2C61 103.5 62.3 103.8 63.5 103L60 94.5Z"
+            fill="#ECE8E1"/>
+      <path d="M38.5 98.5C42.2 101.2 46 102 49.2 101.6" stroke="#ECE8E1" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.75"/>
+      <path d="M81.5 98.5C77.8 101.2 74 102 70.8 101.6" stroke="#ECE8E1" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.75"/>
+      <line x1="49.5" y1="114.5" x2="70.5" y2="114.5" stroke="#ECE8E1" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="49.5" y1="121.5" x2="70.5" y2="121.5" stroke="#ECE8E1" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="53.5" y1="111.5" x2="53.5" y2="124.5" stroke="#ECE8E1" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="57.8" y1="111" x2="57.8" y2="125" stroke="#ECE8E1" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="62.2" y1="111" x2="62.2" y2="125" stroke="#ECE8E1" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="66.5" y1="111.5" x2="66.5" y2="124.5" stroke="#ECE8E1" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+  </a>
+
+  <nav class="site-nav" data-nav aria-label="Navigasi utama">
+    <button class="nav-toggle" type="button" data-nav-toggle
+            aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu navigasi">
+      <span class="nav-toggle__dot" aria-hidden="true"></span>
+      <span class="nav-toggle__dot" aria-hidden="true"></span>
+      <span class="nav-toggle__dot" aria-hidden="true"></span>
+    </button>
+    <ul class="nav-menu" id="nav-menu" data-nav-menu>
+      <li><a class="nav-link" href="index.html" aria-current="page">Home</a></li>
+      <li><a class="nav-link" href="about.html">About</a></li>
+      <li><a class="nav-link" href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="hero" id="main" tabindex="-1">
+    <div class="hero__inner">
+      <h1 class="hero__title">
+        <span class="hero__greeting"><span class="sr-only">Halo</span><span class="rotator" data-text-rotator aria-hidden="true"><span class="rotator__word is-active" lang="id">Halo</span></span><span class="hero__comma">,</span></span>
+        <span class="hero__name">Nama saya <strong>Ghatfan Almer</strong></span>
+      </h1>
+      <p class="hero__sub">Anda bisa memanggil saya <strong>Gatfan</strong></p>
+    </div>
+  </main>
+</body>
+</html>
