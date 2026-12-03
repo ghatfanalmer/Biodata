@@ -215,7 +215,6 @@
 
   const skillsBoard = document.querySelector('[data-skills-board]');
   const skillTabs = Array.from(document.querySelectorAll('[data-skill-tab]'));
-  const switchRail = document.querySelector('[data-switch-rail]');
   const skillListEl = document.querySelector('[data-skills-list]');
   const schematicStageEl = document.querySelector('[data-schematic-stage]');
   const toolCodeEl = document.querySelector('[data-tool-code]');
@@ -279,14 +278,7 @@
     autoTimer: null
   };
 
-  const syncSwitchRail = (activeBtn) => {
-    if (!switchRail || !activeBtn) return;
-    const width = activeBtn.offsetWidth;
-    const left = activeBtn.offsetLeft;
-    const top = activeBtn.offsetTop + activeBtn.offsetHeight - 2;
-    switchRail.style.width = `${width}px`;
-    switchRail.style.transform = `translate3d(${left}px, ${top}px, 0)`;
-  };
+
 
   const selectSkillTool = (index, animateTitle = false, force = false) => {
     const catData = SKILLS_DATA[skillsState.category];
@@ -339,17 +331,12 @@
     skillsState.category = key;
     skillsState.toolIndex = 0;
 
-    let activeTabBtn = null;
     skillTabs.forEach((btn) => {
       const active = btn.dataset.skillTab === key;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-selected', active ? 'true' : 'false');
       btn.disabled = active;
-      if (active) activeTabBtn = btn;
     });
-
-    syncSwitchRail(activeTabBtn);
-    requestAnimationFrame(() => syncSwitchRail(activeTabBtn));
 
     if (schematicStageEl) {
       schematicStageEl.innerHTML = data.schematicSvg;
@@ -407,13 +394,6 @@
     });
   });
 
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => {
-      const activeBtn = skillTabs.find((b) => b.classList.contains('is-active'));
-      if (activeBtn) syncSwitchRail(activeBtn);
-    });
-  }
-
   if (skillsBoard) {
     skillsBoard.addEventListener('pointerenter', () => {
       skillsState.userInteracting = true;
@@ -428,11 +408,6 @@
       skillsState.userInteracting = false;
     });
   }
-
-  window.addEventListener('resize', () => {
-    const activeBtn = skillTabs.find((b) => b.classList.contains('is-active'));
-    if (activeBtn) syncSwitchRail(activeBtn);
-  }, { passive: true });
 
   if (skillTabs.length > 0) {
     renderSkillCategory('reverse');
@@ -455,6 +430,7 @@
           issuer: 'IBM SkillsBuild',
           date: '2026',
           file: 'assets/certs/ibm-1.svg',
+          driveUrl: '', // Tempel link Google Drive sertifikat IBM 01 di sini
           downloadName: 'Sertifikat-IBM-Web-Development-Fundamentals.svg'
         },
         {
@@ -462,6 +438,7 @@
           issuer: 'IBM SkillsBuild',
           date: '2026',
           file: 'assets/certs/ibm-2.svg',
+          driveUrl: '', // Tempel link Google Drive sertifikat IBM 02 di sini
           downloadName: 'Sertifikat-IBM-Lifelong-Professional-Skills.svg'
         },
         {
@@ -469,6 +446,7 @@
           issuer: 'IBM SkillsBuild',
           date: '2026',
           file: 'assets/certs/ibm-3.svg',
+          driveUrl: '', // Tempel link Google Drive sertifikat IBM 03 di sini
           downloadName: 'Sertifikat-IBM-Getting-Started-with-Data.svg'
         },
         {
@@ -476,6 +454,7 @@
           issuer: 'IBM SkillsBuild',
           date: '2026',
           file: 'assets/certs/ibm-4.svg',
+          driveUrl: '', // Tempel link Google Drive sertifikat IBM 04 di sini
           downloadName: 'Sertifikat-IBM-AI-Agent-Digital-Innovation.svg'
         }
       ]
@@ -489,6 +468,7 @@
           issuer: 'Sekretariat Jenderal DPR RI',
           date: 'April 2025',
           file: 'assets/certs/pustekinfo-1.svg',
+          driveUrl: '', // Tempel link Google Drive sertifikat PUSTEKINFO DPR RI di sini
           downloadName: 'Sertifikat-Magang-PUSTEKINFO-DPR-RI.svg'
         }
       ]
@@ -502,6 +482,7 @@
           issuer: 'Universitas Pamulang',
           date: '2026',
           file: 'assets/certs/unpam-1.svg',
+          driveUrl: '', // Tempel link Google Drive sertifikat Workshop UNPAM 01 di sini
           downloadName: 'Sertifikat-Workshop-UNPAM-01.svg'
         },
         {
@@ -509,6 +490,7 @@
           issuer: 'Universitas Pamulang',
           date: '2026',
           file: 'assets/certs/unpam-2.svg',
+          driveUrl: '', // Tempel link Google Drive sertifikat Workshop UNPAM 02 di sini
           downloadName: 'Sertifikat-Workshop-UNPAM-02.svg'
         }
       ]
@@ -576,16 +558,7 @@
     const distance = Math.abs(standPercent - state.currentXPercent);
     const facing = standPercent < state.currentXPercent ? 'left' : 'right';
 
-    if (prefersReduced.matches) {
-      state.currentXPercent = standPercent;
-      skeleton.style.transition = 'none';
-      skeleton.style.left = `${standPercent}%`;
-      skeleton.dataset.facing = targetPercent < standPercent ? 'left' : 'right';
-      skeleton.dataset.state = 'celebrating';
-      btn.classList.add('is-dug');
-      revealBookAt(targetPercent, cat);
-      return;
-    }
+
 
     const walkDuration = distance < 2 ? 180 : Math.round(420 + distance * 11);
     skeleton.dataset.facing = facing;
@@ -646,6 +619,7 @@
   const modalCounterEl = document.querySelector('[data-cert-counter]');
   const modalDotsEl = document.querySelector('[data-cert-dots]');
   const modalDownloadEl = document.querySelector('[data-cert-download]');
+  const modalDownloadLabelEl = document.querySelector('[data-cert-download-label]');
 
   const modalState = {
     isOpen: false,
@@ -682,8 +656,20 @@
     if (modalNext) modalNext.disabled = total <= 1;
 
     if (modalDownloadEl) {
-      modalDownloadEl.href = item.file;
-      modalDownloadEl.setAttribute('download', item.downloadName || `sertifikat-${modalState.index + 1}.svg`);
+      const hasDrive = Boolean(item.driveUrl && item.driveUrl.trim());
+      if (hasDrive) {
+        modalDownloadEl.href = item.driveUrl.trim();
+        modalDownloadEl.setAttribute('target', '_blank');
+        modalDownloadEl.setAttribute('rel', 'noopener noreferrer');
+        modalDownloadEl.removeAttribute('download');
+        if (modalDownloadLabelEl) modalDownloadLabelEl.textContent = 'Buka di Google Drive';
+      } else {
+        modalDownloadEl.href = item.file;
+        modalDownloadEl.removeAttribute('target');
+        modalDownloadEl.removeAttribute('rel');
+        modalDownloadEl.setAttribute('download', item.downloadName || `sertifikat-${modalState.index + 1}.svg`);
+        if (modalDownloadLabelEl) modalDownloadLabelEl.textContent = 'Unduh Sertifikat';
+      }
     }
   };
 

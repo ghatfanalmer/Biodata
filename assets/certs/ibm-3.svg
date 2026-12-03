@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
+  <defs>
+    <radialGradient id="paperBg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#151518"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="560" fill="url(#paperBg)"/>
+  <rect x="24" y="24" width="752" height="512" stroke="#ECE8E1" stroke-opacity="0.28" stroke-width="1.5"/>
+  <rect x="34" y="34" width="732" height="492" stroke="#ECE8E1" stroke-opacity="0.12" stroke-width="1"/>
+
+  <path d="M24 56 L56 56 L56 24 M744 24 L744 56 L776 56 M24 504 L56 504 L56 536 M744 536 L744 504 L776 504"
+        stroke="#ECE8E1" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <text x="400" y="96" text-anchor="middle"
+        font-family="Plus Jakarta Sans, system-ui, sans-serif"
+        font-size="12" font-weight="600" letter-spacing="4" fill="#8A867E">IBM SKILLSBUILD UNIVERSITY EDUCATION</text>
+
+  <line x1="270" y1="118" x2="530" y2="118" stroke="#ECE8E1" stroke-opacity="0.18" stroke-width="1"/>
+
+  <text x="400" y="164" text-anchor="middle"
+        font-family="Cormorant Garamond, Georgia, serif"
+        font-size="22" font-style="italic" letter-spacing="1" fill="#ECE8E1" fill-opacity="0.72">Certificate of Completion &amp; Achievement</text>
+
+  <text x="400" y="226" text-anchor="middle"
+        font-family="Cormorant Garamond, Georgia, serif"
+        font-size="44" font-weight="700" letter-spacing="2" fill="#F8F6F1">GHATFAN ALMER</text>
+
+  <line x1="210" y1="248" x2="590" y2="248" stroke="#ECE8E1" stroke-opacity="0.22" stroke-width="1"/>
+
+  <text x="400" y="302" text-anchor="middle"
+        font-family="Plus Jakarta Sans, system-ui, sans-serif"
+        font-size="22" font-weight="600" fill="#ECE8E1">Getting Started with Data</text>
+
+  <text x="400" y="340" text-anchor="middle"
+        font-family="Plus Jakarta Sans, system-ui, sans-serif"
+        font-size="14" fill="#8A867E">IBM SkillsBuild Credential</text>
+
+  <g transform="translate(400, 424)">
+    <circle cx="0" cy="0" r="34" stroke="#ECE8E1" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle cx="0" cy="0" r="26" stroke="#ECE8E1" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="0" y="4" text-anchor="middle"
+          font-family="Plus Jakarta Sans, system-ui, sans-serif"
+          font-size="10" font-weight="600" letter-spacing="2" fill="#ECE8E1">IBM-03</text>
+  </g>
+
+  <text x="74" y="482" text-anchor="start"
+        font-family="Plus Jakarta Sans, system-ui, sans-serif"
+        font-size="11" letter-spacing="1.5" fill="#8A867E">TANGGAL: 2026</text>
+  <text x="726" y="482" text-anchor="end"
+        font-family="Plus Jakarta Sans, system-ui, sans-serif"
+        font-size="11" letter-spacing="1.5" fill="#8A867E">ID: IBM-SB-2026-03</text>
+</svg>

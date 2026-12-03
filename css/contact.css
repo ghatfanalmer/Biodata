@@ -9,8 +9,15 @@
   min-height: 100vh;
   min-height: 100dvh;
   padding-block: max(84px, env(safe-area-inset-top)) max(84px, env(safe-area-inset-bottom));
-  padding-inline-start: max(clamp(20px, 6vw, 96px), env(safe-area-inset-left));
-  padding-inline-end: calc(var(--space-edge) + var(--tap-min) + 12px);
+  padding-inline-start: max(16px, env(safe-area-inset-left));
+  padding-inline-end: max(16px, env(safe-area-inset-right));
+}
+
+@media (min-width: 768px) {
+  .contact-stage {
+    padding-inline-start: max(clamp(24px, 6vw, 96px), env(safe-area-inset-left));
+    padding-inline-end: calc(var(--space-edge) + var(--tap-min) + 12px);
+  }
 }
 
 .contact-stage:focus {
@@ -368,14 +375,36 @@
 .corridor-floor {
   position: relative;
   height: var(--floor-height);
-  padding-inline: clamp(16px, 3vw, 28px);
+  padding-inline: clamp(14px, 3vw, 28px);
   display: flex;
   align-items: center;
   border-bottom: 1px solid rgba(236, 232, 225, 0.09);
   background: #020203;
   cursor: pointer;
   overflow: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: background 340ms var(--ease-out), box-shadow 260ms ease;
+}
+
+.corridor-hit-area {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  display: block;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.corridor-hit-area:focus-visible {
+  outline: 1.5px solid var(--color-accent);
+  outline-offset: -3px;
 }
 
 .corridor-floor:last-child {
@@ -552,6 +581,7 @@
   justify-content: space-between;
   gap: 12px;
   padding-top: 6px;
+  pointer-events: none;
 }
 
 .corridor-info {
@@ -587,6 +617,8 @@
 }
 
 .corridor-actions {
+  position: relative;
+  z-index: 5;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -692,15 +724,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .contact-header,
-  .corridor-section,
-  .lskel-rig,
-  .lskel-arm-l,
-  .lskel-arm-r,
-  .lskel-leg-l,
-  .lskel-leg-r,
-  .bat-unit,
-  .bat-wing-l,
-  .bat-wing-r {
+  .corridor-section {
     animation: none !important;
   }
 }

@@ -74,16 +74,12 @@
 
       if (lit) {
         // Tahap 2: Senter menyala -> kelelawar terbang dari atap menuju arah kanan lorong
-        if (prefersReduced.matches) {
-          batsEl.dataset.batState = 'gone';
-        } else {
-          batsEl.dataset.batState = 'fleeing';
-          queueTimer(() => {
-            if (state.activeIndex === idx && batsEl.dataset.batState === 'fleeing') {
-              batsEl.dataset.batState = 'gone';
-            }
-          }, 1250);
-        }
+        batsEl.dataset.batState = 'fleeing';
+        queueTimer(() => {
+          if (state.activeIndex === idx && batsEl.dataset.batState === 'fleeing') {
+            batsEl.dataset.batState = 'gone';
+          }
+        }, 1250);
       } else {
         // Lorong gelap -> kelelawar bergantungan di atap lorong
         batsEl.dataset.batState = 'hanging';
@@ -100,13 +96,9 @@
 
   // Inisialisasi posisi awal tengkorak di Lantai 01, lalu nyalakan senter agar tahap kelelawar terlihat jelas
   positionSkeletonImmediate(0);
-  if (prefersReduced.matches) {
+  queueTimer(() => {
     illuminateFloor(0);
-  } else {
-    queueTimer(() => {
-      illuminateFloor(0);
-    }, 280);
-  }
+  }, 280);
 
   window.addEventListener('resize', () => {
     if (!state.isMoving) {
@@ -132,12 +124,7 @@
     state.activeIndex = targetIndex;
     updateMarkers(targetIndex);
 
-    if (prefersReduced.matches) {
-      state.isMoving = false;
-      positionSkeletonImmediate(targetIndex);
-      illuminateFloor(targetIndex);
-      return;
-    }
+
 
     state.isMoving = true;
 
@@ -167,26 +154,27 @@
     }, climbDuration + 40);
   };
 
-  // Interaksi Klik & Keyboard pada Tiap Lorong
+  // Interaksi Klik, Sentuh Penuh & Keyboard pada Tiap Lorong
   floors.forEach((floor, index) => {
+    const triggerBtn = floor.querySelector('[data-floor-trigger]') || floor;
+
     floor.addEventListener('click', (e) => {
       if (e.target.closest('.corridor-actions')) return;
       goToFloor(index);
     });
 
-    floor.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        goToFloor(index);
-      } else if (e.key === 'ArrowDown') {
+    triggerBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
         e.preventDefault();
         const next = Math.min(floors.length - 1, index + 1);
-        floors[next].focus();
+        const nextTrigger = floors[next].querySelector('[data-floor-trigger]') || floors[next];
+        nextTrigger.focus();
         goToFloor(next);
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
         const prev = Math.max(0, index - 1);
-        floors[prev].focus();
+        const prevTrigger = floors[prev].querySelector('[data-floor-trigger]') || floors[prev];
+        prevTrigger.focus();
         goToFloor(prev);
       }
     });
