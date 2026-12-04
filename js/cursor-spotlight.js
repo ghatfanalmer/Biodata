@@ -104,6 +104,7 @@
 
   const isElementInteractiveNow = (el) => {
     if (!el || el.classList.contains('skip-link')) return false;
+    if (el.closest('.brand-logo')) return false;
     if (el.closest('.cert-modal:not(.is-open)')) return false;
     if (el.closest('.nav-menu') && !state.menuOpen) return false;
     if (el.closest('.grave-hand-wrap:not(.is-risen)')) return false;
@@ -140,15 +141,15 @@
       if (r.width === 0 || r.height === 0) continue;
 
       const isNavEl = Boolean(el.closest('.site-nav'));
-      const pad = isNavEl ? 12 : 10;
+      const pad = isNavEl ? 2 : 10;
 
       zones.push({
         left: r.left - pad,
         top: r.top - pad,
         right: r.right + pad,
         bottom: r.bottom + pad,
-        fadeStart: isNavEl ? fullRadius + 28 : fullRadius * 0.72 + 18,
-        fadeEnd: isNavEl ? fullRadius * 0.45 : 6
+        fadeStart: isNavEl ? fullRadius * 0.58 : fullRadius * 0.72 + 18,
+        fadeEnd: isNavEl ? 2 : 6
       });
     }
 
@@ -186,6 +187,22 @@
       }
     }
 
+    // 3b. Panggung DJ Klub Tengkorak di halaman Home (saat sudah di-scroll masuk arena)
+    const clubStage = document.querySelector('[data-club-stage]');
+    if (clubStage && window.scrollY > window.innerHeight * 0.35) {
+      const clr = clubStage.getBoundingClientRect();
+      if (clr.width > 0 && clr.height > 0) {
+        zones.push({
+          left: clr.left,
+          top: clr.top,
+          right: clr.right,
+          bottom: clr.bottom,
+          fadeStart: fullRadius * 0.5,
+          fadeEnd: 0
+        });
+      }
+    }
+
     // 4. Seluruh kotak besar panggung kuburan sertifikat
     const graveyardFrame = document.querySelector('[data-graveyard-stage]');
     if (graveyardFrame) {
@@ -207,14 +224,14 @@
     if (state.menuOpen && navMenu) {
       const mr = navMenu.getBoundingClientRect();
       if (mr.width > 0 && mr.height > 0) {
-        const pad = 18;
+        const pad = 3;
         zones.push({
           left: mr.left - pad,
           top: mr.top - pad,
           right: mr.right + pad,
           bottom: mr.bottom + pad,
-          fadeStart: fullRadius + 28,
-          fadeEnd: fullRadius * 0.45
+          fadeStart: fullRadius * 0.58,
+          fadeEnd: 2
         });
       }
     }

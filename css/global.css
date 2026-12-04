@@ -145,7 +145,7 @@ input, textarea { font: inherit; color: inherit; }
 
 /* ---------- Logo Web: Emblem Garis Putih Tulang Tanpa Kotak ---------- */
 .brand-logo {
-  position: fixed;
+  position: absolute;
   top: max(24px, env(safe-area-inset-top));
   left: max(clamp(24px, 6vw, 120px), env(safe-area-inset-left));
   z-index: var(--z-brand);
@@ -158,17 +158,6 @@ input, textarea { font: inherit; color: inherit; }
   transition: transform var(--dur-medium) var(--ease-out),
               opacity var(--dur-medium) var(--ease-out);
   animation: emblem-fade 800ms var(--ease-out) both;
-}
-
-.brand-logo.is-scrolled {
-  opacity: 0.28;
-  transform: scale(0.92);
-}
-
-.brand-logo.is-scrolled:hover,
-.brand-logo.is-scrolled:focus-visible {
-  opacity: 1;
-  transform: scale(1) translateY(-2px);
 }
 
 .brand-logo__img {
@@ -194,13 +183,13 @@ input, textarea { font: inherit; color: inherit; }
   top: 50%;
   transform: translateY(-50%);
   z-index: var(--z-nav);
-  display: flex;
-  flex-direction: row-reverse;
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-nav-gap);
+  pointer-events: none;
 }
 
 .nav-toggle {
+  position: relative;
   width: var(--tap-min);
   height: var(--tap-min);
   display: grid;
@@ -209,6 +198,7 @@ input, textarea { font: inherit; color: inherit; }
   background: transparent;
   border: 1px solid transparent;
   border-radius: 50%;
+  pointer-events: auto;
   transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease;
 }
 
@@ -232,6 +222,9 @@ input, textarea { font: inherit; color: inherit; }
 }
 
 .nav-menu {
+  position: absolute;
+  right: calc(100% + var(--space-nav-gap));
+  top: 50%;
   padding: 6px;
   background: var(--color-surface);
   backdrop-filter: blur(16px);
@@ -241,7 +234,8 @@ input, textarea { font: inherit; color: inherit; }
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
   opacity: 0;
   visibility: hidden;
-  transform: translateX(8px);
+  pointer-events: none;
+  transform: translate(8px, -50%);
   transition: opacity var(--dur-fast) ease,
               transform var(--dur-medium) var(--ease-out),
               visibility 0s linear var(--dur-medium);
@@ -250,7 +244,8 @@ input, textarea { font: inherit; color: inherit; }
 .site-nav.is-open .nav-menu {
   opacity: 1;
   visibility: visible;
-  transform: translateX(0);
+  pointer-events: auto;
+  transform: translate(0, -50%);
   transition: opacity var(--dur-fast) ease,
               transform var(--dur-medium) var(--ease-out),
               visibility 0s;
@@ -294,6 +289,6 @@ input, textarea { font: inherit; color: inherit; }
   html { scroll-behavior: auto; }
   .brand-logo { animation: none; }
   .nav-menu,
-  .site-nav.is-open .nav-menu { transform: none; }
+  .site-nav.is-open .nav-menu { transform: translateY(-50%); }
   .site-nav.is-open .nav-link[aria-current="page"]::after { transition: none; }
 }

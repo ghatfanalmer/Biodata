@@ -1,18 +1,8 @@
-/* Navigasi titik tiga: buka/tutup, indikator halaman aktif, dan aksesibilitas */
+/* Navigasi titik tiga: buka/tutup khusus klik, indikator halaman aktif, dan aksesibilitas */
 (() => {
   'use strict';
 
   const nav = document.querySelector('[data-nav]');
-  const brandLogo = document.querySelector('.brand-logo');
-
-  const syncBrandScroll = () => {
-    if (!brandLogo) return;
-    brandLogo.classList.toggle('is-scrolled', window.scrollY > 44);
-  };
-
-  window.addEventListener('scroll', syncBrandScroll, { passive: true });
-  syncBrandScroll();
-
   if (!nav) return;
 
   const toggle = nav.querySelector('[data-nav-toggle]');
@@ -20,11 +10,10 @@
   if (!toggle || !menu) return;
 
   const links = Array.from(menu.querySelectorAll('a'));
-  let pinned = false;
 
   const notifyState = (open) => {
     document.dispatchEvent(new CustomEvent('nav:statechange', {
-      detail: { open, pinned }
+      detail: { open }
     }));
   };
 
@@ -53,27 +42,19 @@
   };
 
   const close = () => {
-    pinned = false;
     nav.classList.remove('is-open');
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-label', 'Buka menu navigasi');
     notifyState(false);
   };
 
-  toggle.addEventListener('click', () => {
-    if (isOpen() && pinned) {
+  toggle.addEventListener('click', (event) => {
+    event.stopPropagation();
+    if (isOpen()) {
       close();
     } else {
-      pinned = true;
       open();
     }
-  });
-
-  nav.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'mouse') open();
-  });
-  nav.addEventListener('pointerleave', (event) => {
-    if (event.pointerType === 'mouse' && !pinned) close();
   });
 
   document.addEventListener('pointerdown', (event) => {
